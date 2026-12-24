@@ -1,0 +1,99 @@
+/* Keitai supplies layout, palettes and component states. Keep the compact
+   spacing with a full-size reading font and larger controls. */
+body.kt {
+  --kt-size: 1rem;
+  --kt-target: 2.375rem;
+  --kt-pad: 0.875rem;
+}
+.kt-shell.project-page { --kt-width: 35rem; }
+button:not(.kt-btn) {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-block-size: 1.875rem;
+  color: var(--kt-link);
+  cursor: pointer;
+}
+button:not(.kt-btn):enabled:hover {
+  color: var(--kt-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+button:disabled { cursor: default; color: var(--kt-muted); }
+.controls [aria-current="true"], .seg [aria-pressed="true"] {
+  color: var(--kt-accent);
+  font-weight: 700;
+  box-shadow: inset 0 -2px currentColor;
+}
+.site-header { border-block: 0; }
+.mast { padding-block: var(--kt-gap); }
+.brand {
+  display: inline-block;
+  font-weight: 800;
+  color: var(--kt-accent);
+  letter-spacing: -0.055em;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.controls {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--kt-pad);
+  font-size: 0.875rem;
+}
+.mode { grid-column: 1 / -1; justify-self: end; }
+.site-nav, .tabs, .actions, .cardfoot, .seg { font-size: 0.9rem; }
+.site-nav a { flex: 1 1 auto; padding-inline: var(--kt-unit); }
+.intro h1 { font-size: 1.875rem; }
+.actions { margin-block-start: var(--kt-pad); }
+.worktop { padding-block: var(--kt-unit); }
+.seg { column-gap: var(--kt-pad); font-weight: 500; }
+.post-title { margin-bottom: var(--kt-unit); align-items: baseline; }
+.post-title a { font-size: 1.1rem; text-decoration: none; }
+.tags { font-size: 0.875rem; }
+.cardfoot { margin-block-start: var(--kt-unit); }
+.cardfoot a { min-block-size: 1.875rem; padding-inline: var(--kt-pad); }
+.cardfoot a:first-child { padding-inline-start: 0; font-weight: 650; }
+.cardfoot a:last-child { padding-inline-end: 0; }
+.card { padding-block-end: var(--kt-gap); }
+.skills b, .casegrid :is(h2, h3) { color: var(--kt-accent); }
+.skills b, .more, .back, .demotitle .kt-meta { font-size: 0.875rem; }
+.casegrid h3 { margin-block-end: var(--kt-unit); }
+.casegrid section + section { margin-block-start: var(--kt-pad); }
+.relations { gap: var(--kt-unit); }
+.detail .back { justify-self: start; }
+.ml-auto { margin-inline-start: auto; }
+.demotitle .kt-meta { font-weight: 400; }
+.kt-foot { padding-inline: var(--kt-unit); }
+:lang(ja):is(p, h1, h2, h3) { line-break: strict; }
+@media (max-width: 24rem) {
+  body.kt { --kt-pad: 0.625rem; }
+  .mast .kt-meta { font-size: 0.8125rem; }
+  .controls { column-gap: var(--kt-gap); }
+  .worktop { padding-block: var(--kt-gap); }
+  .tabs a, .site-nav a { padding-inline: 0.25rem; }
+  .seg { column-gap: 0.625rem; }
+}
+@media (max-width: 21.5rem) {
+  .controls {
+    display: flex;
+    flex: 1 0 100%;
+    column-gap: var(--kt-pad);
+  }
+  .mode { margin-inline-start: auto; }
+}
+@media print {
+  .card { break-inside: avoid; }
+  .seg, .actions, .cardfoot { display: none; }
+}
+.controls a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.875rem;
+  text-decoration: none;
+}
+.controls a:hover { text-decoration: underline; }
+.kt-bar > h1, .post-title > h2 { font-size: inherit; letter-spacing: normal; }
+.casegrid h2 { margin-block-end: var(--kt-unit); }
+.card[hidden] + .card { border-block-start: 0; }
+.cards .card:not([hidden]) ~ .card:not([hidden]) { border-block-start: 1px dashed var(--kt-edge); }

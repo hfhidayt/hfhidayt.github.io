@@ -1,0 +1,125 @@
+/* The demo bundle loads on demand. Keep these adaptations inside the demo. */
+.demo .surface > .kt-bar:first-child, .report > .kt-bar {
+  margin: calc(-1 * var(--kt-pad)) calc(-1 * var(--kt-pad)) var(--kt-gap);
+}
+.demo .kt-bar button, .demo .kt-field, .demo .seg,
+.demo .examples, .demo .kt-table, .demo .delete {
+  font-size: 0.875rem;
+}
+.demo .kt-hint { margin-block: var(--kt-gap); }
+.demo .kt-field { min-width: 0; }
+.demo form, .demo .filters { align-items: end; gap: var(--kt-gap); }
+.demo form > :not(button), .filters label { flex: 1 1 10rem; }
+.demo select {
+  appearance: none;
+  cursor: pointer;
+  padding-inline-end: 1.75rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--kt-link) 50%),
+    linear-gradient(135deg, var(--kt-link) 50%, transparent 50%);
+  background-position: right 1rem center, right 0.65rem center;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+}
+.demo .showmore {
+  display: block;
+  margin: var(--kt-gap) auto 0;
+}
+.demo .metrics > div, .demo .slider span {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--kt-gap);
+  font-variant-numeric: tabular-nums;
+}
+.demo .metrics > div {
+  padding-block: var(--kt-unit);
+  border-bottom: 1px dotted var(--kt-border);
+}
+.demo .report { margin-top: calc(var(--kt-pad) * 2); }
+.demo .kt-table :is(th, td) {
+  vertical-align: middle;
+  overflow-wrap: normal;
+}
+.demo .kt-scroll :is(td, th):last-child { text-align: end; }
+.fleet .kt-scroll td:last-child { white-space: nowrap; }
+.monthly td { width: 50%; }
+.monthly b { float: right; }
+.demo .kt-table tr.picked, .demo :is(.ranking,.lessonlist) button[aria-pressed="true"] {
+  background: var(--kt-band);
+  box-shadow: inset 3px 0 var(--kt-accent);
+  color: var(--kt-accent);
+}
+.demo .languages { justify-content: center; column-gap: var(--kt-pad); }
+.demo .search, .demo .examples { margin-block-start: var(--kt-gap); }
+.examples button { overflow-wrap: anywhere; }
+.words .kt-item {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  padding-inline: var(--kt-gap);
+}
+.demo .slider { margin-block: var(--kt-gap); }
+.demo input[type="range"] {
+  accent-color: var(--kt-accent);
+  cursor: pointer;
+  margin: 0;
+  width: 100%;
+  min-height: 1.5rem;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--kt-gap);
+  margin-block: var(--kt-gap);
+  font-variant-numeric: tabular-nums;
+}
+.matrix > div { display: grid; grid-template-rows: 1fr auto auto; }
+.matrix label { align-content: end; }
+.matrix small { font-size: 0.8125rem; }
+.ranking, .lessonlist {
+  overflow-y: auto;
+  max-height: 20rem;
+  border: 1px solid var(--kt-border);
+  position: relative;
+}
+.lessonlist { max-height: 11rem; }
+.demo :is(.ranking, .lessonlist) button {
+  display: grid;
+  width: 100%;
+  padding: var(--kt-gap);
+  text-align: start;
+  align-items: center;
+  gap: var(--kt-gap);
+  grid-template-columns: 1.5rem minmax(0,1fr);
+  outline-offset: -2px;
+}
+.demo .kt-menu > button + button { border-top: 1px solid var(--kt-border); }
+.demo .kt-menu > button:nth-child(even):not([aria-pressed="true"]) { background: var(--kt-alt); }
+.demo .ranking button { grid-template-columns: 1.5rem minmax(0,1fr) auto; }
+.ranking small { display: block; }
+.ranking span:first-child, .lessonlist span { color: var(--kt-muted); text-align: center; }
+.tasks li.kt-item { padding: var(--kt-unit); flex-wrap: nowrap; align-items: center; }
+.tasks .task {
+  display: flex;
+  align-items: center;
+  gap: var(--kt-gap);
+  text-align: start;
+  flex: 1;
+  font-size: 0.875rem;
+}
+.task span:first-child { flex: none; }
+.task .item { color: var(--kt-text); font-size: 1rem; }
+.task[aria-pressed="true"] .item { text-decoration: line-through; color: var(--kt-muted); }
+.tasks .delete { color: var(--kt-error); flex: none; }
+.lab pre { font-size: 0.875rem; }
+.lab form { margin-block-end: var(--kt-gap); }
+@media (max-width: 30rem) {
+  .demo .kt-table :is(th,td) { padding: var(--kt-unit); }
+  .matrix { gap: var(--kt-unit); }
+}
+@media print {
+  .demo .filters, .demo .report button, .demo .showmore { display: none; }
+  .demo .report { margin-top: 0; }
+  .demo .surface { border: 0; }
+  .demo .kt-table { font-size: 10pt; }
+}
